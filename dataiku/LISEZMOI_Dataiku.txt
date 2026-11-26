@@ -1,0 +1,122 @@
+REFAIRE LA MÉTHODE DE LA SECTION 3.4 DANS DATAIKU — pas à pas
+(Les libellés des menus peuvent varier un peu selon la version de Dataiku ; les noms de datasets ci-dessous
+ sont ceux attendus par les recettes.)
+
+CONTENU DE CE DOSSIER
+  ai4i2020.csv                              données d'origine (jeu public AI4I 2020, UCI), non modifiées
+  recette_1_preparation_et_indicateurs.py   étapes 1 et 2 de la méthode (figures 2 et 3)
+  recette_2_63_combinaisons.py              étape 3 : les 63 combinaisons (figure 4)
+  recette_3_variantes_foret.py              tableau récapitulatif des variantes de la forêt
+  a_coller_dans_Dataiku/                    les 3 recettes prêtes à coller dans Dataiku (sans fichier annexe)
+  _dku.py                                   utilitaire pour tester les recettes du dossier sur ton poste
+
+PRÉREQUIS
+  - Un accès Dataiku (instance de ton entreprise ou essai gratuit Dataiku Cloud).
+  - Un environnement de code Python avec pandas, numpy et scikit-learn (Administration > Code envs, ou
+    l'environnement par défaut s'il les contient déjà).
+  - Données : uniquement ce fichier public. Ne pas y mêler de données de l'entreprise.
+
+ÉTAPE 0 — Créer le projet et importer les données
+  1. Nouveau projet « Maintenance prédictive AI4I ».
+  2. + Import your first dataset > Upload your files > ai4i2020.csv.
+  3. Nommer le dataset exactement « ai4i2020 ». Vérifier que « Machine failure » est un entier et que les
+     températures, la vitesse, le couple et l'usure sont numériques. Créer le dataset.
+
+ÉTAPE 1 — Chaque indicateur seul (figure 2)
+  1. Dataset ai4i2020 > Actions > Python recipe. Sorties à créer (type « Managed dataset ») :
+     ai4i_prepare, taux_par_decile, taux_croises.
+  2. Coller le contenu de a_coller_dans_Dataiku/recette_1_preparation_et_indicateurs.py (version prête
+     pour Dataiku, sans fichier annexe). Run.
+  3. Ouvrir taux_par_decile > onglet Charts : histogramme, X = tranche, Y = taux_panne_pct (moyenne),
+     un graphique par indicateur (filtre sur la colonne « indicateur »). C'est la figure 2.
+  Sans code : sur ai4i2020, Charts > histogramme avec X = indicateur découpé en 10 intervalles et
+  Y = moyenne de « Machine failure ». Attention : Dataiku découpe alors en intervalles de même largeur,
+  pas en tranches de même effectif ; les taux diffèrent légèrement de ceux du mémoire.
+
+ÉTAPE 2 — Indicateurs croisés deux à deux (figure 3)
+  1. Le dataset taux_croises est produit par la même recette.
+  2. Charts > « Pivot table » (ou « Heatmap » selon la version) : X = tranche_x, Y = tranche_y,
+     valeur = taux_panne_pct, filtre sur « croisement » (Vitesse x Couple, puis Usure x Couple),
+     échelle de couleurs. On retrouve les zones à risque : vitesse basse + couple élevé ; usure + couple élevés.
+
+ÉTAPE 3 — Les 63 combinaisons (figure 4) — clic à clic
+(Les libellés exacts peuvent varier selon la version de Dataiku ; l'enchaînement reste le même.)
+
+  A. Créer la recette
+     1. Ouvrir le Flow (menu en haut : icône « Flow », ou raccourci g puis f).
+     2. Cliquer une fois sur le carré du dataset « ai4i2020 » : un panneau s'ouvre à droite.
+     3. Dans ce panneau, rubrique « Actions » > « Code recipes » > « Python ».
+        (Autre chemin : bouton « + Recipe » en haut à droite > « Code recipe » > « Python ».)
+     4. Fenêtre « New Python recipe » :
+        - « Input » : ai4i2020 (déjà choisi).
+        - « Outputs » : cliquer « + Add » (ou « + New dataset »), taper le nom : combinaisons_63.
+        - « Store into » : laisser la valeur par défaut (stockage géré par Dataiku). Format : CSV.
+        - Cliquer « Create dataset », puis « Create recipe ».
+  B. Coller le code et l'exécuter
+     5. L'éditeur de code s'ouvre avec quelques lignes d'exemple : tout sélectionner (Ctrl+A) et supprimer.
+     6. Coller le contenu de a_coller_dans_Dataiku/recette_2_63_combinaisons.py.
+     7. Bouton « Validate » (vérifie que les entrées/sorties sont bien déclarées), puis « Run »
+        (en bas à gauche). Une fenêtre de suivi s'ouvre : compter 2 à 4 minutes. Attendre « Success ».
+        Si l'erreur « No module named sklearn » apparaît : Recipe > onglet « Advanced » > « Code env »
+        > choisir un environnement contenant scikit-learn (voir Prérequis).
+     8. Cliquer « Explore dataset » (ou ouvrir combinaisons_63 depuis le Flow) : 63 lignes, 4 colonnes
+        (nb_indicateurs, combinaison, precision_moyenne, ecart_type). Trier par precision_moyenne décroissante :
+        en tête, « Type + T° air + T° process + Vitesse + Couple + Usure » (0,707).
+  C. Faire le graphique (figure 4)
+     9. Sur combinaisons_63, ouvrir l'onglet « Charts » (à côté de « Explore »).
+    10. Le sélecteur de type de graphique est en haut à gauche de la zone du graphique (menu déroulant
+        avec une icône) : choisir « Scatter plot » (nuage de points).
+    11. Glisser-déposer les colonnes depuis la liste de gauche :
+        - nb_indicateurs  > axe « X » ;
+        - precision_moyenne > axe « Y » ;
+        - combinaison > « Details » (ou « Tooltip ») pour qu'un point = une combinaison.
+        Si Dataiku propose une agrégation pour Y, choisir « Sans agrégation » / « None »
+        (dans le menu de la pastille de la colonne).
+    12. Pour la courbe rouge de la figure 4 (meilleure combinaison par taille) : bouton « + Chart »
+        (nouveau graphique), type « Lines » : X = nb_indicateurs ; Y = precision_moyenne ; cliquer la pastille
+        de Y > agrégation « Max ». Ajouter une seconde pastille Y = precision_moyenne en « Avg » (moyenne)
+        pour comparer.
+    13. Donner un titre à chaque graphique (icône crayon / « Chart title »), puis, si tu veux les montrer
+        en soutenance : bouton « Publish » (en haut du graphique) > choisir un tableau de bord (« Dashboard »).
+    14. Contrôle : meilleurs scores par taille 0,31 / 0,48 / 0,50 / 0,60 / 0,69 / 0,71.
+
+ÉTAPE 4 — Variantes de la forêt (tableau récapitulatif) — clic à clic
+     1. Flow > clic sur « ai4i2020 » > Actions > Code recipes > Python.
+     2. Output : + Add > variantes_foret > Create dataset > Create recipe.
+     3. Coller a_coller_dans_Dataiku/recette_3_variantes_foret.py > Validate > Run (environ 1 minute).
+     4. Ouvrir variantes_foret > Explore : 9 lignes (3 variantes x 3 protocoles) ; colonnes precision, recall, f1,
+        roc_auc, ap. C'est le tableau de la section 3.4.
+     5. Graphique : onglet Charts > type « Grouped columns » (histogramme groupé) : X = variante ;
+        Y = f1 (agrégation « Avg ») ; sous-groupe/couleur = protocole. Faire un second graphique avec recall.
+     Contrôle (validation croisée) : F1 0,64 / 0,81 / 0,87 ; rappel 0,63 / 0,72 / 0,80.
+
+ÉTAPE 5 (facultative) — Le modèle en interface visuelle — clic à clic
+  A. Créer l'analyse
+     1. Flow > clic sur « ai4i_prepare » (créé à l'étape 1) > Actions > « Lab ».
+     2. Choisir « AutoML Prediction » (ou « Visual ML »).
+     3. « Select the target variable » : Machine failure. Type de prédiction : « Two-class classification ».
+        Moteur : « Python in-memory ». Choisir « Custom prediction » pour régler le détail (et non « Quick prototype »).
+        Cliquer « Create ». Aller dans l'onglet « Design ».
+  B. Régler (menu de gauche de l'onglet Design)
+     4. « Train / Test set » : fixer 75 % entraînement / 25 % test, graine aléatoire 42 si elle est proposée ;
+        pour la validation croisée du mémoire, choisir « K-fold cross-test » avec K = 5.
+     5. « Features handling » : pour UDI, Product ID, TWF, HDF, PWF, OSF, RNF, mettre l'interrupteur sur
+        « Off » (ne pas utiliser : fuite de données ou identifiant). Laisser « On » : Type (catégorielle,
+        « Dummy encode »), les 5 mesures, Temp_diff, Power (variante V2). Pour la variante V3 (le modèle retenu dans le mémoire), activer aussi WxT ;
+        pour V1, désactiver Temp_diff, Power et WxT. Les variables numériques : « Standard rescaling ».
+     6. « Algorithms » : décocher tout sauf « Random Forest » ; cliquer sur ses réglages : « Number of trees »
+        = 300, « Max tree depth » = 10 ; activer les poids de classes (« Class weights » / « balanced »).
+     7. « Metrics » (ou « Evaluation metric ») : choisir « Average precision » (PR AUC) pour comparer.
+  C. Entraîner et lire
+     8. Bouton « Train » en haut à droite ; nommer la session (ex. « V2 – CV 5 plis ») > « Train ».
+     9. Quand c'est fini, cliquer le modèle > « Performance » : matrice de confusion, courbe ROC, courbe
+        précision-rappel ; « Decision threshold » : placer le curseur sur 0,5 pour s'aligner sur le mémoire.
+        « Explainability » > « Variable importance » : à comparer à la figure 13.
+    10. Refaire une session par variante (V1, V2, V3) ; le tableau « Sessions » permet de les comparer.
+  Différences à connaître : Dataiku peut optimiser le seuil de décision (le mémoire garde 0,5) ; la pondération
+  des classes et le prétraitement ne sont pas strictement identiques aux scripts. Les chiffres seront proches,
+  pas identiques : pour retrouver exactement le mémoire, utiliser les recettes Python (étapes 1 à 4).
+
+TEST SUR TON POSTE (sans Dataiku)
+  Mettre ai4i2020.csv, _dku.py et les recettes du dossier principal dans un même dossier, puis lancer :
+  python recette_1_preparation_et_indicateurs.py (idem pour 2 et 3). Résultats dans « sortie_locale ».
