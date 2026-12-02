@@ -1,5 +1,5 @@
 """
-RECETTE 1 (Python) — Annexe 2-e.Prompt 3 - Préparation des données- ajout d’indicateurs
+Annexe 2-e.Prompt 3 - Préparation des données- ajout d’indicateurs
 Entrée  : ai4i2020
 Sorties : ai4i_prepare          (données + écart de température, puissance, usure x couple)
           taux_par_decile        (taux de panne par tranche de 10 % pour chaque indicateur : figure 2)
