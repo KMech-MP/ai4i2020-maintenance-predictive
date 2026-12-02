@@ -1,4 +1,4 @@
-# Taux de panne selon chaque indicateur, par tranche de 10 % des valeurs
+# Figure 16 - Taux de panne selon chaque indicateur, par tranche de 10 % des valeurs
 import dataiku
 import pandas as pd
 import matplotlib.pyplot as plt
