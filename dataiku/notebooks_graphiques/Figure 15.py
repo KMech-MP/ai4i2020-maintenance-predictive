@@ -1,4 +1,4 @@
-# Graphique "usure de l'outil et températures" (figure A du mémoire)
+# Figure 15 - Graphique "usure de l'outil et températures" 
 import dataiku
 import pandas as pd
 import matplotlib.pyplot as plt
