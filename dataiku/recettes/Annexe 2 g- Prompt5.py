@@ -1,5 +1,5 @@
 """
-RECETTE 3 (Python) — tableau récapitulatif des variantes de la forêt (mémoire, 3.4)
+Annexe 2- g-Prompt5 - Les variantes de la foret- les indicateurs que j’ai construits à partir de la physique du procédé améliorent-ils vraiment la détection des pannes ?
 Entrée : ai4i2020      Sortie : variantes_foret (3 variantes x 3 protocoles : précision, rappel, F1, AUC ROC, précision moyenne)
 V1 = variables d'origine ; V2 = + écart de température et puissance ; V3 = + usure x couple (modèle retenu dans le mémoire).
 Protocoles : test aléatoire 75/25 ; validation croisée 5 plis (mêmes plis pour les trois variantes) ; ordre des lignes (7 500 / 2 500).
