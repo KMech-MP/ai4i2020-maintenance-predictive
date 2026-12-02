@@ -1,5 +1,5 @@
 """
-RECETTE 2 (Python) — étape 3 de la méthode : les 63 combinaisons d'indicateurs
+Annexe 2 f- Prompt4 - Calcul de dénombrement- les 63 combinaisons d’indicateurs:
 Entrée : ai4i2020      Sortie : combinaisons_63 (une ligne par combinaison : nb d'indicateurs, liste, précision moyenne, écart-type)
 Protocole : forêt de 100 arbres, validation croisée à 5 plis sur les 10 000 lignes, graine 42 (mémoire, section 4.6).
 Durée : 2 à 4 minutes.
