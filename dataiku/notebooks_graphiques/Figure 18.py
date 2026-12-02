@@ -1,4 +1,4 @@
-# Capacité à repérer les pannes selon le nombre d'indicateurs fournis (63 combinaisons)
+# Figure 18- Capacité à repérer les pannes selon le nombre d'indicateurs fournis (63 combinaisons)
 # Lit le jeu "combinaisons_63" produit par la recette Python n° 2.
 import dataiku
 import numpy as np
