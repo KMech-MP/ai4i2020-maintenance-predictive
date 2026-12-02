@@ -15,7 +15,7 @@ plt.rcParams.update({"axes.spines.top": False, "axes.spines.right": False,
                      "axes.grid": True, "grid.alpha": 0.3, "axes.axisbelow": True})
 print(len(df), "lignes,", int(y.sum()), "pannes")
 
-# %% [Cellule 2] Figure 5 : répartition normal / panne
+# %% [Cellule 2] Figure 19 : répartition normal / panne
 fig, ax = plt.subplots(figsize=(6, 4.5))
 n = y.value_counts().sort_index()                      # nombre de lignes avec 0 puis 1
 ax.bar(["Fonctionnement normal", "Panne"], n.values, color=[BLUE, RED])
@@ -25,7 +25,7 @@ ax.set_ylabel("Nombre d'observations"); ax.set_ylim(0, 11500)
 ax.set_title("Répartition des observations : panne ou non")
 fig.tight_layout(); plt.show()
 
-# %% [Cellule 3] Figure 6 : modes de panne
+# %% [Cellule 3] Figure 20 : modes de panne
 modes = [("TWF", "Usure outil\n(TWF)"), ("HDF", "Dissipation\nthermique (HDF)"), ("PWF", "Puissance\n(PWF)"),
          ("OSF", "Surcharge\n(OSF)"), ("RNF", "Aléatoire\n(RNF)")]
 cnt = sorted([(df.loc[df["Machine failure"] == 1, c].sum(), lab) for c, lab in modes], reverse=True)
@@ -37,7 +37,7 @@ ax.set_ylabel("Nombre de pannes concernées")
 ax.set_title("Répartition des pannes réelles par mode de défaillance")
 fig.tight_layout(); plt.show()
 
-# %% [Cellule 4] Figure 7 : distribution de chaque mesure selon l'état (boîtes à moustaches)
+# %% [Cellule 4] Figure 21 : distribution de chaque mesure selon l'état (boîtes à moustaches)
 fig, axes = plt.subplots(2, 3, figsize=(13, 8))
 for ax, c in zip(axes.flatten(), [A, P, S, T, W]):
     bp = ax.boxplot([df.loc[y == 0, c], df.loc[y == 1, c]], patch_artist=True,
@@ -49,7 +49,7 @@ axes.flatten()[5].axis("off")
 fig.suptitle("Distribution des variables de mesure selon l'état de la machine")
 fig.tight_layout(); plt.show()
 
-# %% [Cellule 5] Figure 8 : matrice de corrélation
+# %% [Cellule 5] Figure 22 : matrice de corrélation
 cols = [A, P, S, T, W, "Machine failure"]
 corr = df[cols].corr()
 fig, ax = plt.subplots(figsize=(7, 6))
