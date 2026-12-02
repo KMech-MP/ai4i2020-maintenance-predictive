@@ -1,4 +1,4 @@
-# Taux de panne selon DEUX indicateurs croisés (cartes de chaleur)
+# Figure 17 -Taux de panne selon DEUX indicateurs croisés (cartes de chaleur)
 import dataiku
 import numpy as np
 import pandas as pd
