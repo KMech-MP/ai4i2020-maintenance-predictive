@@ -52,7 +52,7 @@ for nom, m in [("Régression logistique", logis), ("Forêt aléatoire", foret)]:
           f"F1 {f1_score(yte, pred):.3f}  AUC {roc_auc_score(yte, proba):.3f}  AP {average_precision_score(yte, proba):.3f}")
     print("   matrice de confusion [[VN, FP], [FN, VP]] :", confusion_matrix(yte, pred).tolist())
 
-# %% [Cellule 3] Figure 10 : matrice de confusion de la forêt aléatoire
+# %% [Cellule 3] Figure 25 : matrice de confusion de la forêt aléatoire
 cm = confusion_matrix(yte, res["Forêt aléatoire"][0])
 fig, ax = plt.subplots(figsize=(5.5, 5))
 ax.imshow(cm, cmap="Blues"); ax.grid(False)
@@ -66,7 +66,7 @@ ax.set_xlabel("Prédiction du modèle"); ax.set_ylabel("Réalité")
 ax.set_title("Matrice de confusion — Forêt aléatoire")
 fig.tight_layout(); plt.show()
 
-# %% [Cellule 4] Figure 11 : courbes ROC des deux modèles
+# %% [Cellule 4] Figure 26 : courbes ROC des deux modèles
 fig, ax = plt.subplots(figsize=(6, 5.5))
 for (nom, (pred, proba)), c in zip(res.items(), [BLUE, RED]):
     fpr, tpr, _ = roc_curve(yte, proba)
@@ -76,7 +76,7 @@ ax.set_xlabel("Taux de faux positifs"); ax.set_ylabel("Taux de vrais positifs")
 ax.set_title("Courbes ROC — comparaison des deux modèles"); ax.legend(loc="lower right")
 fig.tight_layout(); plt.show()
 
-# %% [Cellule 5] Figure 12 : courbes précision-rappel
+# %% [Cellule 5] Figure 27 : courbes précision-rappel
 fig, ax = plt.subplots(figsize=(6, 5.5))
 for (nom, (pred, proba)), c in zip(res.items(), [BLUE, RED]):
     prec, rap, _ = precision_recall_curve(yte, proba)
@@ -85,7 +85,7 @@ ax.set_xlabel("Rappel (recall)"); ax.set_ylabel("Précision")
 ax.set_title("Courbes précision-rappel"); ax.legend(loc="lower left")
 fig.tight_layout(); plt.show()
 
-# %% [Cellule 6] Figure 13 : importance des variables de la forêt aléatoire
+# %% [Cellule 6] Figure 28 : importance des variables de la forêt aléatoire
 clf = foret.named_steps["clf"]
 cat = foret.named_steps["prep"].named_transformers_["cat"].categories_[0][1:]
 noms = [NOMS[c] for c in num] + [f"Type_{c}" for c in cat]
