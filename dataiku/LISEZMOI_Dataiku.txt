@@ -4,17 +4,17 @@ REFAIRE LA MÉTHODE DE LA SECTION 3.4 DANS DATAIKU — pas à pas
 
 CONTENU DE CE DOSSIER
   ai4i2020.csv                              données d'origine (jeu public AI4I 2020, UCI), non modifiées
-  recette_1_preparation_et_indicateurs.py   étapes 1 et 2 de la méthode (figures 2 et 3)
-  recette_2_63_combinaisons.py              étape 3 : les 63 combinaisons (figure 4)
-  recette_3_variantes_foret.py              tableau récapitulatif des variantes de la forêt
+  Annexe 2 e- Prompt3.py                    étapes 1 et 2 de la méthode (figures 2 et 3)
+  Annexe 2 f- Prompt4.py                    étape 3 : les 63 combinaisons (figure 4)
+  Annexe 2 g- Promptr.py                    tableau récapitulatif des variantes de la forêt
   a_coller_dans_Dataiku/                    les 3 recettes prêtes à coller dans Dataiku (sans fichier annexe)
   _dku.py                                   utilitaire pour tester les recettes du dossier sur ton poste
 
 PRÉREQUIS
-  - Un accès Dataiku (instance de ton entreprise ou essai gratuit Dataiku Cloud).
+  - Un accès Dataiku .
   - Un environnement de code Python avec pandas, numpy et scikit-learn (Administration > Code envs, ou
     l'environnement par défaut s'il les contient déjà).
-  - Données : uniquement ce fichier public. Ne pas y mêler de données de l'entreprise.
+  - Données : uniquement ce fichier public.
 
 ÉTAPE 0 — Créer le projet et importer les données
   1. Nouveau projet « Maintenance prédictive AI4I ».
